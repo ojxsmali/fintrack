@@ -1,6 +1,6 @@
 # FinTrack
 
-*Designed & built by [**Ojas Mali**](https://github.com/ojxsmali)*
+*Designed & built by [**Ojas Mali**](https://ojasmali.in)*
 
 **Live demo → [fintrack-ojasmali.vercel.app](https://fintrack-ojasmali.vercel.app)** — continue as a guest (nothing saved), or create a free account.
 
@@ -270,7 +270,7 @@ Recurring transactions and subscription detection; goals; transfers between acco
 
 ## Author
 
-[**Ojas Mali**](https://github.com/ojxsmali) — design, frontend, data model and security.
+[**Ojas Mali**](https://ojasmali.in) — design, frontend, data model and security.
 Credit (linked to GitHub) appears on the welcome page, the sign-in pages and the app sidebar — configured in `src/lib/brand.ts`.
 
 Licensed under the MIT License.

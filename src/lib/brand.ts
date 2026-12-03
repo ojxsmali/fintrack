@@ -4,6 +4,6 @@
  */
 export const AUTHOR = {
   name: 'Ojas Mali',
-  githubUrl: 'https://github.com/ojxsmali',
+  siteUrl: 'https://ojasmali.in',
   repoUrl: 'https://github.com/ojxsmali/fintrack',
 }

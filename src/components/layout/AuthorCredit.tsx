@@ -5,8 +5,8 @@ export function AuthorCredit({ className = '' }: { className?: string }) {
   return (
     <p className={className}>
       Designed &amp; built by{' '}
-      {AUTHOR.githubUrl ? (
-        <a href={AUTHOR.githubUrl} target="_blank" rel="noreferrer" className="font-medium text-ink-2 underline-offset-2 hover:text-ink hover:underline">
+      {AUTHOR.siteUrl ? (
+        <a href={AUTHOR.siteUrl} target="_blank" rel="noreferrer" className="font-medium text-ink-2 underline-offset-2 hover:text-ink hover:underline">
           {AUTHOR.name}
         </a>
       ) : (
