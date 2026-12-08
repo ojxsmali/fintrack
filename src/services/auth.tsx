@@ -9,9 +9,10 @@ const WORKSPACE_KEY = 'fintrack.workspace'
 const OWN_STORAGE_KEY = 'fintrack.own.v1'
 
 const storages = {
-  // Guest mode: sample data in sessionStorage, so nothing is saved once the tab closes.
-  sample: createLocalDemoStorage(DEMO_STORAGE_KEY, 'session'),
-  own: createLocalDemoStorage(OWN_STORAGE_KEY),
+  // Accounts are paused, so both guest workspaces live in memory only:
+  // they work while the tab is open and are gone after a reload.
+  sample: createLocalDemoStorage(DEMO_STORAGE_KEY, 'memory'),
+  own: createLocalDemoStorage(OWN_STORAGE_KEY, 'memory'),
 }
 
 function activeWorkspace(): Workspace | null {

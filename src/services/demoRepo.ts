@@ -42,10 +42,17 @@ export interface DemoStorage {
 
 /**
  * One browser-only workspace per key, so the guest prototype and "your own" never mix.
- * The guest workspace passes `sessionStorage`: nothing outlives the tab.
+ * 'memory' keeps the workspace only in this page: a reload or closing the tab wipes it.
  */
-export function createLocalDemoStorage(key: string, area: 'local' | 'session' = 'local'): DemoStorage & { clear(): void } {
-  const store = () => (area === 'session' ? sessionStorage : localStorage)
+const memory = new Map<string, string>()
+const memoryStore = {
+  getItem: (k: string) => memory.get(k) ?? null,
+  setItem: (k: string, v: string) => void memory.set(k, v),
+  removeItem: (k: string) => void memory.delete(k),
+}
+
+export function createLocalDemoStorage(key: string, area: 'local' | 'session' | 'memory' = 'local'): DemoStorage & { clear(): void } {
+  const store = () => (area === 'memory' ? memoryStore : area === 'session' ? sessionStorage : localStorage)
   return {
     load() {
       try {

@@ -2,7 +2,7 @@
 
 *Designed & built by [**Ojas Mali**](https://ojasmali.in)*
 
-**Live demo → [fintrack-ojasmali.vercel.app](https://fintrack-ojasmali.vercel.app)** — continue as a guest (nothing saved), or create a free account.
+**Live demo → [fintrack-ojasmali.vercel.app](https://fintrack-ojasmali.vercel.app)** — try it with a year of sample data or start from zero. **Accounts are coming soon**: for now nothing is saved, and a reload clears it.
 
 **Your money, stacked up.** A personal finance app where this month's money becomes 3D coin stacks you can spin, tap and read.
 
@@ -39,8 +39,8 @@ FinTrack is a personal finance web app that turns raw transactions into a clear 
 | **Budgets** | One monthly limit per spending category. Shows spent, remaining and % used, with three states: on track, close to limit (≥ 80%) and over budget (> 100%). Step back through previous months, and see spending that has no budget. |
 | **Analytics** | Highlights (biggest spending day, no-spend days, largest category), balance over time, average spending by weekday, income sources, largest expenses (one per merchant), and a period picker (this month, last month, last 3 / 6 months, this year, custom). KPIs with change vs the previous equal-length period, shown only when your history actually covers it. Income vs spending by month, savings rate by month, spending by category with change, top merchants, and category trend sparklines. Every chart has a "View table" alternative. |
 | **Settings** | Display name, currency (every current ISO currency, formatted with its own symbol, digit grouping and decimal places), accounts and starting balances, budget-warning preference, CSV export, loading or removing sample data, deleting all transactions, sign out. |
-| **Auth** | Email + password sign-up and sign-in through Supabase Auth, persistent sessions and protected routes. Cached data is cleared on sign-out. |
-| **Three ways in** | The landing page offers **Continue as guest** (one click into the full app with 13 months of labelled sample data, kept in `sessionStorage` only, so nothing is saved after the tab closes), **Create account** and **Log in** (Supabase email + password). The same three options appear in the hero, in *How it works* and on the auth pages, and a guest banner links to sign-up. Without Supabase configured, a private browser-only workspace replaces accounts. |
+| **Auth** | Email + password sign-up and sign-in through Supabase Auth, persistent sessions and protected routes. Cached data is cleared on sign-out. **Paused for now** (see *Accounts coming soon* below). |
+| **Two ways in** | While accounts are paused the landing page offers **Continue as guest** (one click into the full app with 13 months of labelled sample data) and **Build your own FinTrack** (starts from zero). Both live in memory only: they work while the tab is open and a reload clears them. The hero, *How it works*, the log-in / sign-up pages ("Accounts coming soon") and an in-app banner all say so. With accounts on, the same places offer **Create account** and **Log in** instead. |
 
 ### Design and motion
 
@@ -105,7 +105,9 @@ supabase/
 
 **Data flow:** page → hook (TanStack Query) → `FinanceRepo` → Supabase. Components never import the Supabase client. Calculations are pure functions in `lib/`, so the numbers on screen are the numbers in the tests.
 
-**Two backends, one interface.** Signed-in users talk to Supabase. Guests who choose **See the prototype** or **Build your own FinTrack** get the same app backed by a browser-only store (`localStorage`, one key per workspace), with a banner saying which one they are in. If `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` are not set at all, the guest demo is the only option and account sign-up is hidden. Guest data never reaches the server and is not a substitute for an account.
+**Two backends, one interface.** Signed-in users talk to Supabase. Guests who choose **See the prototype** or **Build your own FinTrack** get the same app backed by an in-memory store (one per workspace), with a banner saying which one they are in. Guest data never leaves the page and is gone after a reload.
+
+**Accounts coming soon.** The hosted Supabase project was removed, so accounts are switched off in code: `ACCOUNTS_ENABLED = false` in `src/services/backend.ts`. The app makes no Supabase requests, and the sign-in pages say "Accounts coming soon". To switch accounts back on, point the env vars at a working project (migrations in `supabase/migrations/`) and set the flag to `true`.
 
 ---
 

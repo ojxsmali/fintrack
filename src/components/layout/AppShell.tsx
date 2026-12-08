@@ -87,7 +87,7 @@ export function AppShell() {
             {workspace === 'sample' ? (
               <>
                 <span>
-                  <strong className="font-semibold">Guest mode</strong> — sample data, nothing is saved. Create an account to keep your own.
+                  <strong className="font-semibold">Guest mode</strong> — sample data, nothing is saved.{hasBackend ? ' Create an account to keep your own.' : ' A reload clears it. Accounts coming soon.'}
                 </span>
                 {hasBackend ? (
                   <Link to="/signup" className="rounded-full border-2 border-ink bg-surface px-3 py-0.5 font-semibold hover:bg-ink hover:text-paper">
@@ -109,7 +109,7 @@ export function AppShell() {
             ) : (
               <>
                 <span>
-                  <strong className="font-semibold text-ink">Your FinTrack</strong> — saved privately in this browser.
+                  <strong className="font-semibold text-ink">Your FinTrack</strong> — {hasBackend ? 'saved privately in this browser.' : 'not saved yet: a reload clears it. Accounts coming soon.'}
                 </span>
                 {hasBackend ? (
                   <Link to="/signup" className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-2 hover:decoration-ink">

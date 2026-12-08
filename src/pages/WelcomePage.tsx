@@ -188,6 +188,11 @@ function Hero({ preview, pending, open, hasBackend }: { preview: HeroPreview; pe
               </a>
             )}
           </div>
+          {!hasBackend && (
+            <p className="ft-page mt-4 text-sm text-ink-3 [animation-delay:620ms]">
+              <strong className="font-semibold text-ink">Accounts coming soon.</strong> Until then nothing is saved: a reload starts you over.
+            </p>
+          )}
           {hasBackend && (
             <p className="ft-page mt-4 text-sm text-ink-3 [animation-delay:620ms]">
               Already have an account?{' '}
@@ -201,7 +206,7 @@ function Hero({ preview, pending, open, hasBackend }: { preview: HeroPreview; pe
             <Fact term="Transactions" value={String(preview.transactionCount)} />
             <Fact term="Months" value="13" />
             <Fact term="Currencies" value="All ISO" />
-            <Fact term="Sign-up" value="Optional" />
+            {hasBackend ? <Fact term="Sign-up" value="Optional" /> : <Fact term="Accounts" value="Coming soon" />}
           </dl>
         </div>
 
@@ -578,7 +583,7 @@ function Start({
       <p className="mt-6 max-w-xl text-lg text-ink-2">
         {hasBackend
           ? 'Look around as a guest with a year of sample data, or create a free account to track your own money on every device.'
-          : 'Look around as a guest with a year of sample data, or start a private workspace of your own in this browser.'}
+          : 'Look around as a guest with a year of sample data, or start your own from zero. Accounts are coming soon, so for now nothing is saved: a reload clears it.'}
       </p>
 
       <ol className="mt-14 grid gap-6 lg:grid-cols-3">
@@ -586,7 +591,7 @@ function Start({
           <div className={`${card} bg-accent`}>
             <p className="ft-label text-ink-2">01 · Just looking</p>
             <h3 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.04em] text-ink">See the prototype</h3>
-            <p className="mt-3 text-base text-ink-2">One click, no form. Every screen with 13 months of realistic sample data. Nothing is saved: close the tab and it’s gone.</p>
+            <p className="mt-3 text-base text-ink-2">One click, no form. Every screen with 13 months of realistic sample data. Nothing is saved: reload or close the tab and it’s gone.</p>
             <div className="mt-auto pt-8">
               <Button size="lg" variant="ink" className="w-full !rounded-full" loading={pending === 'sample'} onClick={() => open('sample')}>
                 Continue as guest <ArrowRight size={16} aria-hidden />
@@ -631,9 +636,9 @@ function Start({
               }}
               className={`${card} bg-surface`}
             >
-              <p className="ft-label">02 · Your own, in this browser</p>
+              <p className="ft-label">02 · Your own, from zero</p>
               <h3 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.04em] text-ink">Build your own FinTrack</h3>
-              <p className="mt-3 max-w-md text-base text-ink-2">Start from zero and track your own income, spending and budgets. Saved privately in this browser, no sign-up.</p>
+              <p className="mt-3 max-w-md text-base text-ink-2">Start from zero and track your own income, spending and budgets. No sign-up. Not saved yet: it lasts while this tab is open.</p>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <Field label="What should we call you?" optional>
                   {(fp) => <Input {...fp} value={name} onChange={(e) => setName(e.target.value)} autoComplete="given-name" maxLength={60} placeholder="Your first name" />}

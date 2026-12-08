@@ -41,9 +41,14 @@ function AuthLayout({ children }: { children: ReactNode }) {
   )
 }
 
-/** Without a backend there are no accounts — send people to the welcome page's guest options. */
+/** Without a backend there are no accounts yet — say so; the guest button below still gets people in. */
 function DemoEntry() {
-  return <Navigate to="/" replace />
+  return (
+    <div role="status" className="rounded-[14px] border-2 border-ink bg-accent px-4 py-3 text-sm text-ink shadow-[3px_3px_0_#16140f]">
+      <p className="font-display text-lg font-extrabold tracking-[-0.03em]">Accounts coming soon</p>
+      <p className="mt-1 text-ink-2">Sign-up and log-in are switched off for now. Everything works as a guest in the meantime.</p>
+    </div>
+  )
 }
 
 
@@ -142,7 +147,7 @@ export function LoginPage() {
           </p>
         </form>
       )}
-      {hasBackend && <GuestDemoButton />}
+      <GuestDemoButton />
     </AuthLayout>
   )
 }
@@ -241,7 +246,7 @@ export function SignupPage() {
               </p>
             </form>
           )}
-          {hasBackend && <GuestDemoButton />}
+          <GuestDemoButton />
         </>
       )}
     </AuthLayout>

@@ -171,7 +171,7 @@ export function SettingsPage() {
           {mode === 'demo' ? (
             <>
               <p className="text-sm text-ink-2">
-                {workspace === 'sample' ? 'You’re exploring the prototype: sample data stored only in this browser.' : 'This is your own FinTrack, stored privately in this browser — no account involved. Clearing your browser data will erase it, so export a CSV now and then.'}{hasBackend ? ' Prefer a synced account? Sign up from the welcome page.' : ''}
+                {workspace === 'sample' ? 'You’re exploring the prototype: sample data, nothing is saved — a reload clears it.' : (hasBackend ? 'This is your own FinTrack, stored privately in this browser — no account involved. Clearing your browser data will erase it, so export a CSV now and then.' : 'This is your own FinTrack. Accounts are coming soon, so it isn’t saved yet: a reload clears it. Export a CSV to keep a copy.')}{hasBackend ? ' Prefer a synced account? Sign up from the welcome page.' : ''}
               </p>
               <div className="flex flex-wrap gap-2">
                 <Button variant="secondary" onClick={signOut}>

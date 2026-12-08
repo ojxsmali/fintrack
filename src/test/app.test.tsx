@@ -42,10 +42,10 @@ describe('app flow (no backend)', () => {
     expect(await screen.findByText('Income added')).toBeInTheDocument()
     expect(await screen.findByText('Total balance', undefined, { timeout: 5000 })).toBeInTheDocument()
     expect(screen.getAllByText('₹42,000').length).toBeGreaterThan(0)
-    const own = JSON.parse(localStorage.getItem('fintrack.own.v1')!)
-    expect(own.transactions).toHaveLength(1)
-    expect(own.transactions[0]).toMatchObject({ amount: 42000, type: 'income', merchant: 'Northwind Labs' })
-    expect(sessionStorage.getItem('fintrack.demo.v1')).toBeNull()
+    // Accounts are paused: the workspace lives in memory only, never in browser storage.
+    expect(screen.getByRole('note')).toHaveTextContent(/reload clears it/)
+    expect(localStorage.getItem('fintrack.own.v1')).toBeNull()
+    expect(sessionStorage.getItem('fintrack.own.v1')).toBeNull()
   })
 
   it('“Continue as guest” opens a labelled, unsaved workspace full of sample data', async () => {
@@ -55,9 +55,8 @@ describe('app flow (no backend)', () => {
     await user.click((await screen.findAllByRole('button', { name: /Continue as guest/ }))[0])
     expect(await screen.findByText('Total balance', undefined, { timeout: 5000 })).toBeInTheDocument()
     expect(screen.getByRole('note')).toHaveTextContent(/Guest mode/)
+    expect(screen.getByRole('note')).toHaveTextContent(/nothing is saved/)
     expect(localStorage.getItem('fintrack.demo.v1')).toBeNull()
-    const sample = JSON.parse(sessionStorage.getItem('fintrack.demo.v1')!)
-    expect(sample.transactions.length).toBeGreaterThan(100)
-    expect(sample.transactions.every((t: { is_sample: boolean }) => t.is_sample)).toBe(true)
+    expect(sessionStorage.getItem('fintrack.demo.v1')).toBeNull()
   })
 })
